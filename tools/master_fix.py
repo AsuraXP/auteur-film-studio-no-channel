@@ -59,8 +59,14 @@ def measure(ff: str, wav: Path):
         return None
 
 
-def apply_gain(wav: Path, gain_db: float, ceiling: float):
-    """Corrective gain in numpy with a hard safety clip at `ceiling` (linear)."""
+def apply_gain(wav: Path, gain_db: float, ceiling: float, knee: float = 0.7):
+    """Corrective gain + smooth peak saturation toward `ceiling` (linear).
+
+    Hard clipping creates steep edges with huge inter-sample peaks — measured
+    +1.5 dBTP overshoot on this mix. tanh saturation above `knee * ceiling`
+    keeps derivatives smooth so true peak stays near the ceiling; a final hard
+    clip is only a safety net.
+    """
     import numpy as np
     from scipy.io import wavfile
     sr, data = wavfile.read(wav)
@@ -69,7 +75,12 @@ def apply_gain(wav: Path, gain_db: float, ceiling: float):
     if np.issubdtype(orig_dtype, np.integer):
         x /= float(np.iinfo(orig_dtype).max)
     x *= 10.0 ** (gain_db / 20.0)
-    clipped = int(np.sum(np.abs(x) > ceiling))
+    a = knee * ceiling
+    m = np.abs(x)
+    over = m > a
+    n_over = int(np.sum(over))
+    if n_over:
+        x[over] = np.sign(x[over]) * (a + (ceiling - a) * np.tanh((m[over] - a) / (ceiling - a)))
     x = np.clip(x, -ceiling, ceiling)
     if np.issubdtype(orig_dtype, np.integer):
         x = (x * float(np.iinfo(orig_dtype).max)).astype(orig_dtype)
@@ -78,7 +89,7 @@ def apply_gain(wav: Path, gain_db: float, ceiling: float):
     tmp = wav.with_suffix(".trim.wav")
     wavfile.write(str(tmp), sr, x)
     tmp.replace(wav)
-    return clipped
+    return n_over
 
 
 def main() -> int:
@@ -109,13 +120,20 @@ def main() -> int:
         i, tp = meas
         log(f"mix.wav before: {i:.2f} LUFS, {tp:.2f} dBTP (target {target_i:.1f} LUFS / {target_tp} dBTP)")
 
-        for _ in range(3):
+        knee = 0.7
+        for round_ in range(5):
             err = target_i - i
-            if abs(err) <= 0.4:
+            tp_over = tp - (target_tp - 0.3)  # aim 0.3 dB under ceiling: AAC encode can overshoot
+            if abs(err) <= 0.4 and tp_over <= 0.0:
                 break
-            gain = max(-6.0, min(6.0, err))
-            clipped = apply_gain(wav, gain, ceiling)
-            log(f"  trimmed {gain:+.2f} dB (safety-clipped {clipped} samples)")
+            if abs(err) > 0.4:
+                gain = max(-6.0, min(6.0, err))
+            else:
+                gain = 0.0
+            if tp_over > 0.0:
+                knee = max(0.3, knee - 0.15)  # saturate peaks harder this round
+            n_over = apply_gain(wav, gain, ceiling, knee=knee)
+            log(f"  round {round_ + 1}: gain {gain:+.2f} dB, knee {knee:.2f} (peaks saturated: {n_over})")
             meas = measure(ff, wav)
             if meas is None:
                 log("RESULT: RED — re-measure failed after trim")
