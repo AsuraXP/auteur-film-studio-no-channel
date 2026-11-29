@@ -1,9 +1,9 @@
 {
   "duration_sec": 180.0,
   "has_speech": true,
-  "speech_sec": 15.59,
+  "speech_sec": 15.6,
   "speech_ratio": 0.087,
-  "integrated_lufs": -14.29,
-  "true_peak_dbtp": 0.05,
+  "integrated_lufs": -14.49,
+  "true_peak_dbtp": -1.73,
   "target_lufs": -14.0
 }

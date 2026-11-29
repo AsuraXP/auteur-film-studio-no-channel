@@ -1,5 +1,5 @@
 {
-  "status": "warn",
+  "status": "pass",
   "video": "exports/final.mp4",
   "width": 1920,
   "height": 1080,
@@ -10,18 +10,16 @@
   "has_audio": true,
   "speech_ratio": 0.087,
   "loudness": {
-    "integrated_lufs": -17.3,
-    "true_peak_dbtp": -0.56,
-    "lra_lu": 13.1
+    "integrated_lufs": -14.51,
+    "true_peak_dbtp": -0.52,
+    "lra_lu": 12.1
   },
   "flash_screening": {
     "events": [],
     "note": "Automated whole-film mean-luminance screening heuristic (>3 opposing >=10% jumps/s); not certified medical Harding/Ofcom PSE compliance."
   },
   "errors": [],
-  "warnings": [
-    "Integrated loudness -17.3 LUFS differs from target -14.0 LUFS by >2.5 LU"
-  ],
+  "warnings": [],
   "shots": [
     {
       "id": "s01",
