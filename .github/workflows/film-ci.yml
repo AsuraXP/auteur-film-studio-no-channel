@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 env:
   PROJECT: films/the-quiet-tenant
 
@@ -68,15 +71,6 @@ jobs:
           node kit/render.mjs --project "$PROJECT" --sheet --backend node --out "$PROJECT/exports/sheet.png"
           python3 tools/inspect_sheet.py "$PROJECT"
 
-      - name: Upload sheet package
-        if: steps.stage.outputs.name == 'sheet'
-        uses: actions/upload-artifact@v4
-        with:
-          name: sheet
-          path: |
-            ${{ env.PROJECT }}/exports/sheet.png
-            ${{ env.PROJECT }}/production/inspect_report.json
-
       - name: Mix (two-pass loudnorm)
         if: steps.stage.outputs.name == 'final' || steps.stage.outputs.name == 'signoff'
         run: python3 kit/audio/mix.py --project "$PROJECT"
@@ -103,6 +97,10 @@ jobs:
         if: steps.stage.outputs.name == 'final' || steps.stage.outputs.name == 'signoff'
         run: python3 kit/tools/qa.py --project "$PROJECT"
 
+      - name: Validate gate 6 (sign-off)
+        if: steps.stage.outputs.name == 'signoff'
+        run: python3 tools/validate_project.py "$PROJECT" --gate 6 --final
+
       - name: Upload delivery + QA eyes package
         if: steps.stage.outputs.name == 'final' || steps.stage.outputs.name == 'signoff'
         uses: actions/upload-artifact@v4
@@ -113,6 +111,41 @@ jobs:
             ${{ env.PROJECT }}/qa/
             ${{ env.PROJECT }}/build/mix_stats.json
 
-      - name: Validate gate 6 (sign-off)
-        if: steps.stage.outputs.name == 'signoff'
-        run: python3 tools/validate_project.py "$PROJECT" --gate 6 --final
+      # --- Publish outputs to git (artifact blob storage is unreachable from the
+      # --- authoring sandbox; git on this branch is the transport). -------------
+      - name: Publish outputs to git
+        if: always() && steps.stage.outputs.name != ''
+        run: |
+          set -e
+          STAGE="${{ steps.stage.outputs.name }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p "$PROJECT/production"
+          [ -f "$PROJECT/audio/tts_report.json" ] && cp "$PROJECT/audio/tts_report.json" "$PROJECT/production/tts_report.json" || true
+          if [ "$STAGE" = "sheet" ] || [ "$STAGE" = "final" ] || [ "$STAGE" = "signoff" ]; then
+            git add -f "$PROJECT/exports/sheet.png" "$PROJECT/production/inspect_report.json" "$PROJECT/production/tts_report.json" 2>/dev/null || true
+          else
+            git add -f "$PROJECT/production/tts_report.json" 2>/dev/null || true
+          fi
+          if [ "$STAGE" = "final" ] || [ "$STAGE" = "signoff" ]; then
+            git add -f "$PROJECT/exports/thumbnail.png" "$PROJECT/exports/final.srt" "$PROJECT/exports/final.vtt" \
+                      "$PROJECT/build/mix_stats.json" "$PROJECT/qa/report.json" "$PROJECT/qa/overview.jpg" 2>/dev/null || true
+            for f in "$PROJECT"/qa/s*.jpg; do [ -f "$f" ] && git add -f "$f" || true; done
+            # final.mp4 only when it fits GitHub's 100MB hard limit with margin
+            if [ -f "$PROJECT/exports/final.mp4" ]; then
+              SZ=$(stat -c%s "$PROJECT/exports/final.mp4")
+              if [ "$SZ" -lt 95000000 ]; then
+                git add -f "$PROJECT/exports/final.mp4"
+              else
+                ffmpeg -y -v error -i "$PROJECT/exports/final.mp4" -vf scale=1280:-2 -c:v libx264 -crf 23 -preset medium -c:a aac -b:a 160k "$PROJECT/exports/final-720.mp4"
+                git add -f "$PROJECT/exports/final-720.mp4"
+              fi
+            fi
+          fi
+          if ! git diff --cached --quiet; then
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git commit -m "[ci] artifacts — stage ${STAGE}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          else
+            echo "nothing to publish"
+          fi
