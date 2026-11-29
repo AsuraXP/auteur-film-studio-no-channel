@@ -1,0 +1,4 @@
+mix.wav before: -17.49 LUFS, -1.17 dBTP (target -14.0 LUFS / -1.5 dBTP)
+  trimmed +3.49 dB (safety-clipped 53782 samples)
+  -> now -14.29 LUFS, 0.05 dBTP
+RESULT: RED — master at -14.29 LUFS / 0.05 dBTP (target -14.0)
