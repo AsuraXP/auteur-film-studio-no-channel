@@ -95,7 +95,7 @@ jobs:
         if: steps.stage.outputs.name == 'final' || steps.stage.outputs.name == 'signoff'
         run: |
           python3 kit/tools/export_srt.py --project "$PROJECT" --out "$PROJECT/exports/final.srt" --vtt
-          python3 kit/tools/thumbnail.py --project "$PROJECT" --mode code --at 20 --hook "NEVER ONCE LIT" --out "$PROJECT/exports/thumbnail.png"
+          python3 kit/tools/thumbnail.py --project "$PROJECT" --mode code --at 7 --hook "NEVER ONCE LIT" --out "$PROJECT/exports/thumbnail.png"
 
       - name: Validate gate 5
         if: steps.stage.outputs.name == 'final' || steps.stage.outputs.name == 'signoff'
