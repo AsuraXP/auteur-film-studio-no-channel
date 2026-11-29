@@ -121,7 +121,7 @@ def main() -> int:
             log("RESULT: RED — could not measure mix.wav")
             return 1
         i, tp = meas
-        log(f"mix.wav before: {i:.2f} LUFS, {tp:.2f} dBTP (target {target_i:.1f} LUFS / {target_tp} dBTP)")
+        log(f"mix.wav before: {i:.2f} LUFS, {tp:.2f} dBTP (target {target_i:.1f} LUFS / wav TP aim {wav_tp_aim} dBTP)")
 
         knee = 0.7
         for round_ in range(6):
@@ -148,8 +148,8 @@ def main() -> int:
         stats = {}
         if stats_path.exists():
             stats = json.loads(stats_path.read_text())
-        stats["integrated_lufs"] = round(i, 2)
-        stats["true_peak_dbtp"] = round(tp, 2)
+        stats["integrated_lufs"] = round(float(i), 2)
+        stats["true_peak_dbtp"] = round(float(tp), 2)
         stats["target_lufs"] = target_i
         stats_path.write_text(json.dumps(stats, indent=2))
 
