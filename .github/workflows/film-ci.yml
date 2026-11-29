@@ -141,7 +141,8 @@ jobs:
           fi
           if [ "$STAGE" = "final" ] || [ "$STAGE" = "signoff" ]; then
             git add -f "$PROJECT/exports/thumbnail.png" "$PROJECT/exports/final.srt" "$PROJECT/exports/final.vtt" \
-                      "$PROJECT/build/mix_stats.json" "$PROJECT/qa/report.json" "$PROJECT/qa/overview.jpg" 2>/dev/null || true
+                      "$PROJECT/build/mix_stats.json" "$PROJECT/qa/report.json" "$PROJECT/qa/overview.jpg" \
+                      "$PROJECT/production/master_fix.log" 2>/dev/null || true
             for f in "$PROJECT"/qa/s*.jpg; do [ -f "$f" ] && git add -f "$f" || true; done
             # final.mp4 only when it fits GitHub's 100MB hard limit with margin
             if [ -f "$PROJECT/exports/final.mp4" ]; then

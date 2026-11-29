@@ -5,10 +5,13 @@ kit/audio/mix.py's two-pass loudnorm targets cfg.loudness, but its dynamic
 fallback can undershoot on sparse mixes dominated by ambience + transient SFX
 (measured: -17.3 LUFS vs -14.0 target on The Quiet Tenant). The kit is
 checksum-sealed, so the correction lives here, in the pipeline, right after
-the mix: measure build/mix.wav, apply corrective gain into a brickwall
-limiter until integrated loudness sits within ±0.4 LU of the target, and
-record the measured values in build/mix_stats.json so gate 5 gates the
-master that actually ships.
+the mix: measure build/mix.wav with loudnorm's analysis pass, apply corrective
+gain (numpy) into a hard safety clip at -1.5 dBTP until integrated loudness
+sits within ±0.4 LU of the target, and record the measured values in
+build/mix_stats.json so gate 5 gates the master that actually ships.
+
+Writes a transcript to production/master_fix.log (published to git) because
+CI job logs are not reachable from the authoring sandbox.
 
 Usage: python3 tools/master_fix.py <project_dir>
 """
@@ -19,13 +22,21 @@ import subprocess
 import sys
 from pathlib import Path
 
+LOG_LINES = []
 
-def find_ffmpeg() -> str:
-    ff = shutil.which("ffmpeg")
-    if not ff:
-        print("RESULT: RED — ffmpeg not found (needed to verify the master)")
-        sys.exit(1)
-    return ff
+
+def log(msg: str):
+    print(msg)
+    LOG_LINES.append(msg)
+
+
+def flush_log(proj: Path):
+    try:
+        d = proj / "production"
+        d.mkdir(exist_ok=True)
+        (d / "master_fix.log").write_text("\n".join(LOG_LINES) + "\n")
+    except Exception:
+        pass
 
 
 def measure(ff: str, wav: Path):
@@ -37,12 +48,37 @@ def measure(ff: str, wav: Path):
     )
     m = re.search(r"\{\s*\"input_i\"[\s\S]*?\}", p.stderr or "")
     if not m:
+        log("measure: no loudnorm JSON in ffmpeg stderr")
+        log("stderr tail: " + (p.stderr or "")[-400:])
         return None
     try:
         raw = json.loads(m.group(0))
         return float(raw["input_i"]), float(raw["input_tp"])
-    except Exception:
+    except Exception as e:
+        log(f"measure: JSON parse failed: {e}")
         return None
+
+
+def apply_gain(wav: Path, gain_db: float, ceiling: float):
+    """Corrective gain in numpy with a hard safety clip at `ceiling` (linear)."""
+    import numpy as np
+    from scipy.io import wavfile
+    sr, data = wavfile.read(wav)
+    orig_dtype = data.dtype
+    x = data.astype(np.float32)
+    if np.issubdtype(orig_dtype, np.integer):
+        x /= float(np.iinfo(orig_dtype).max)
+    x *= 10.0 ** (gain_db / 20.0)
+    clipped = int(np.sum(np.abs(x) > ceiling))
+    x = np.clip(x, -ceiling, ceiling)
+    if np.issubdtype(orig_dtype, np.integer):
+        x = (x * float(np.iinfo(orig_dtype).max)).astype(orig_dtype)
+    else:
+        x = x.astype(orig_dtype)
+    tmp = wav.with_suffix(".trim.wav")
+    wavfile.write(str(tmp), sr, x)
+    tmp.replace(wav)
+    return clipped
 
 
 def main() -> int:
@@ -51,54 +87,56 @@ def main() -> int:
         return 2
     proj = Path(sys.argv[1]).resolve()
     wav = proj / "build" / "mix.wav"
-    if not wav.exists():
-        print(f"RESULT: RED — {wav} missing (run kit/audio/mix.py first)")
-        return 1
+    try:
+        if not wav.exists():
+            log(f"RESULT: RED — {wav} missing (run kit/audio/mix.py first)")
+            return 1
 
-    cfg = json.loads((proj / "config.json").read_text())
-    target_i = float(cfg.get("loudness", -14.0))
-    target_tp = -1.5
-    limit = 10 ** (target_tp / 20)  # 0.841 linear
+        cfg = json.loads((proj / "config.json").read_text())
+        target_i = float(cfg.get("loudness", -14.0))
+        target_tp = -1.5
+        ceiling = 10 ** (target_tp / 20)  # 0.8414 linear
 
-    ff = find_ffmpeg()
-    meas = measure(ff, wav)
-    if meas is None:
-        print("RESULT: RED — could not measure mix.wav")
-        return 1
-    i, tp = meas
-    print(f"mix.wav before: {i:.2f} LUFS, {tp:.2f} dBTP (target {target_i:.1f} LUFS / {target_tp} dBTP)")
+        ff = shutil.which("ffmpeg")
+        if not ff:
+            log("RESULT: RED — ffmpeg not found (needed to verify the master)")
+            return 1
 
-    for _ in range(3):
-        err = target_i - i
-        if abs(err) <= 0.4:
-            break
-        gain = max(-6.0, min(6.0, err))
-        tmp = wav.with_suffix(".trim.wav")
-        subprocess.check_call(
-            [ff, "-y", "-v", "error", "-i", str(wav),
-             "-af", f"volume={gain}dB,alimiter=level=disabled:limit={limit:.4f}:attack=0.5:release=50",
-             "-ar", "44100", str(tmp)],
-        )
-        tmp.replace(wav)
         meas = measure(ff, wav)
         if meas is None:
-            print("RESULT: RED — re-measure failed after trim")
+            log("RESULT: RED — could not measure mix.wav")
             return 1
         i, tp = meas
-        print(f"  trimmed {gain:+.2f} dB -> now {i:.2f} LUFS, {tp:.2f} dBTP")
+        log(f"mix.wav before: {i:.2f} LUFS, {tp:.2f} dBTP (target {target_i:.1f} LUFS / {target_tp} dBTP)")
 
-    stats_path = proj / "build" / "mix_stats.json"
-    stats = {}
-    if stats_path.exists():
-        stats = json.loads(stats_path.read_text())
-    stats["integrated_lufs"] = round(i, 2)
-    stats["true_peak_dbtp"] = round(tp, 2)
-    stats["target_lufs"] = target_i
-    stats_path.write_text(json.dumps(stats, indent=2))
+        for _ in range(3):
+            err = target_i - i
+            if abs(err) <= 0.4:
+                break
+            gain = max(-6.0, min(6.0, err))
+            clipped = apply_gain(wav, gain, ceiling)
+            log(f"  trimmed {gain:+.2f} dB (safety-clipped {clipped} samples)")
+            meas = measure(ff, wav)
+            if meas is None:
+                log("RESULT: RED — re-measure failed after trim")
+                return 1
+            i, tp = meas
+            log(f"  -> now {i:.2f} LUFS, {tp:.2f} dBTP")
 
-    ok = abs(i - target_i) <= 1.0 and tp <= target_tp + 0.2
-    print(f"RESULT: {'GREEN' if ok else 'RED'} — master at {i:.2f} LUFS / {tp:.2f} dBTP (target {target_i:.1f})")
-    return 0 if ok else 1
+        stats_path = proj / "build" / "mix_stats.json"
+        stats = {}
+        if stats_path.exists():
+            stats = json.loads(stats_path.read_text())
+        stats["integrated_lufs"] = round(i, 2)
+        stats["true_peak_dbtp"] = round(tp, 2)
+        stats["target_lufs"] = target_i
+        stats_path.write_text(json.dumps(stats, indent=2))
+
+        ok = abs(i - target_i) <= 1.0 and tp <= target_tp + 0.2
+        log(f"RESULT: {'GREEN' if ok else 'RED'} — master at {i:.2f} LUFS / {tp:.2f} dBTP (target {target_i:.1f})")
+        return 0 if ok else 1
+    finally:
+        flush_log(proj)
 
 
 if __name__ == "__main__":
