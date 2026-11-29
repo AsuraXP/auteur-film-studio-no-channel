@@ -1,14 +1,1 @@
-mix.wav before: -17.50 LUFS, -1.17 dBTP (target -14.0 LUFS / -1.5 dBTP)
-  round 1: gain +3.50 dB, knee 0.55 (peaks saturated: 307176)
-  -> now -14.43 LUFS, -0.44 dBTP
-  round 2: gain +0.43 dB, knee 0.40 (peaks saturated: 652652)
-  -> now -14.31 LUFS, -0.89 dBTP
-  round 3: gain +0.00 dB, knee 0.25 (peaks saturated: 1588572)
-  -> now -14.68 LUFS, -1.63 dBTP
-  round 4: gain +0.68 dB, knee 0.25 (peaks saturated: 1845398)
-  -> now -14.35 LUFS, -1.52 dBTP
-  round 5: gain +0.00 dB, knee 0.25 (peaks saturated: 1845398)
-  -> now -14.57 LUFS, -1.94 dBTP
-  round 6: gain +0.57 dB, knee 0.25 (peaks saturated: 2087249)
-  -> now -14.19 LUFS, -1.82 dBTP
-RESULT: RED — master at -14.19 LUFS / -1.82 dBTP (wav aim -14.0 LUFS / ≤ -2.0 dBTP for AAC headroom)
+
