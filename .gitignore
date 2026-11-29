@@ -1,0 +1,9 @@
+# generated media — CI artifacts carry these
+__pycache__/
+*.pyc
+kit/node_modules/
+films/*/audio/lines/
+films/*/build/
+films/*/qa/*.jpg
+films/*/exports/*.mp4
+films/*/exports/thumbnail.jpg

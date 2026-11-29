@@ -1,0 +1,34 @@
+{
+  "title": "The Quiet Tenant",
+  "aspect": "16:9",
+  "width": 1920,
+  "verticalWidth": 1080,
+  "fps": 24,
+  "duration": 180.0,
+  "style": "noir",
+  "voiceMode": "sparse",
+  "voiceover": null,
+  "captions": false,
+  "storyCaptions": true,
+  "bars": "none",
+  "music": {
+    "sections": [
+      {
+        "at": 0.0,
+        "mood": "curious",
+        "gain": -15.5
+      },
+      {
+        "at": 72.0,
+        "mood": "tense",
+        "gain": -15.0
+      },
+      {
+        "at": 135.0,
+        "mood": "uplift",
+        "gain": -14.5
+      }
+    ]
+  },
+  "loudness": -14.0
+}

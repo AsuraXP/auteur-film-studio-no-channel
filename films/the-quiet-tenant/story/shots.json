@@ -1,0 +1,18 @@
+{
+  "shots": [
+    {
+      "id": "s01",
+      "start": 0,
+      "dur": 6.0,
+      "in": "fadeBlack",
+      "out": "cut",
+      "location": "mainStage",
+      "summary": "Opening atmospheric shot",
+      "ambience": {
+        "kind": "night",
+        "gain": -26
+      },
+      "sfx": []
+    }
+  ]
+}
