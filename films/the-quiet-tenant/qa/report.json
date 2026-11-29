@@ -1,5 +1,5 @@
 {
-  "status": "pass",
+  "status": "warn",
   "video": "exports/final.mp4",
   "width": 1920,
   "height": 1080,
@@ -11,7 +11,7 @@
   "speech_ratio": 0.087,
   "loudness": {
     "integrated_lufs": -14.51,
-    "true_peak_dbtp": -0.52,
+    "true_peak_dbtp": -0.39,
     "lra_lu": 12.1
   },
   "flash_screening": {
@@ -19,7 +19,9 @@
     "note": "Automated whole-film mean-luminance screening heuristic (>3 opposing >=10% jumps/s); not certified medical Harding/Ofcom PSE compliance."
   },
   "errors": [],
-  "warnings": [],
+  "warnings": [
+    "True peak -0.4 dBTP exceeds -0.5 dBTP ceiling"
+  ],
   "shots": [
     {
       "id": "s01",
@@ -268,7 +270,7 @@
       "start": 115.81,
       "dur": 4.6,
       "hold": false,
-      "mean_motion_mad": 0.521,
+      "mean_motion_mad": 0.522,
       "max_motion_mad": 31.801,
       "max_freeze_sec": 0.0,
       "mean_luma": 10.33,
@@ -291,7 +293,7 @@
       "dur": 4.8,
       "hold": false,
       "mean_motion_mad": 0.561,
-      "max_motion_mad": 12.247,
+      "max_motion_mad": 12.245,
       "max_freeze_sec": 0.0,
       "mean_luma": 21.72,
       "sheet": "qa/s25.jpg"
@@ -390,7 +392,7 @@
       "dur": 5.49,
       "hold": true,
       "mean_motion_mad": 0.528,
-      "max_motion_mad": 20.526,
+      "max_motion_mad": 20.524,
       "max_freeze_sec": 0.0,
       "mean_luma": 13.13,
       "sheet": "qa/s34.jpg"

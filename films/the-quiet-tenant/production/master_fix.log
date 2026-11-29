@@ -1,12 +1,12 @@
 mix.wav before: -17.49 LUFS, -1.17 dBTP (target -14.0 LUFS / -1.5 dBTP)
-  round 1: gain +3.49 dB, knee 0.55 (peaks saturated: 307157)
+  round 1: gain +3.49 dB, knee 0.55 (peaks saturated: 306927)
   -> now -14.43 LUFS, -0.44 dBTP
-  round 2: gain +0.43 dB, knee 0.40 (peaks saturated: 652191)
+  round 2: gain +0.43 dB, knee 0.40 (peaks saturated: 652292)
   -> now -14.31 LUFS, -0.90 dBTP
-  round 3: gain +0.00 dB, knee 0.30 (peaks saturated: 1113986)
+  round 3: gain +0.00 dB, knee 0.30 (peaks saturated: 1114141)
   -> now -14.60 LUFS, -1.52 dBTP
-  round 4: gain +0.60 dB, knee 0.30 (peaks saturated: 1272305)
+  round 4: gain +0.60 dB, knee 0.30 (peaks saturated: 1272430)
   -> now -14.28 LUFS, -1.39 dBTP
-  round 5: gain +0.00 dB, knee 0.30 (peaks saturated: 1272305)
+  round 5: gain +0.00 dB, knee 0.30 (peaks saturated: 1272430)
   -> now -14.49 LUFS, -1.73 dBTP
 RESULT: GREEN — master at -14.49 LUFS / -1.73 dBTP (target -14.0)
