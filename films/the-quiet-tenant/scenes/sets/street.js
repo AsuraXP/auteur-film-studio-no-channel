@@ -83,7 +83,7 @@ export function drawLamp(g, t = 0, x = null, y = null) {
   const flick = 0.9 + 0.1 * noise(t * 1.7, 4);
   beam(g, hx, hy + 8, Math.PI / 2, 0.5, V(320, 470), M.practical, 0.10 * flick);
   glow(g, hx, hy, 110, M.practical, 0.5 * flick);
-  circle(g, hx, hy, 13, alpha('#fff6dd', 0.9 * flick));
+  circle(g, hx, hy, 13, alpha(M.key, 0.9 * flick));
   lensStreak(g, hx, hy, { w: 300, h: 7, color: M.practical, a: 0.4 * flick });
 }
 

@@ -1,18 +1,725 @@
 {
-  "shots": [
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0.0,
+   "dur": 5.85,
+   "in": "fadeBlack",
+   "out": "cut",
+   "location": "street",
+   "summary": "Wide rainy fa\u00e7ade at night \u2014 a grid of lit windows, exactly one dark (3B)",
+   "ambience": {
+    "kind": "rain",
+    "gain": -25
+   },
+   "sfx": []
+  },
+  {
+   "id": "s02",
+   "start": 5.85,
+   "dur": 5.2,
+   "in": "cut",
+   "out": "cut",
+   "location": "street",
+   "summary": "Medium pan of window lives \u2014 TV flicker, a dinner lamp, a plant silhouette",
+   "ambience": {
+    "kind": "rain",
+    "gain": -25
+   },
+   "sfx": []
+  },
+  {
+   "id": "s03",
+   "start": 11.05,
+   "dur": 5.63,
+   "in": "cut",
+   "out": "cut",
+   "location": "street",
+   "summary": "Slow push toward the dark window as the title lands",
+   "ambience": {
+    "kind": "rain",
+    "gain": -25
+   },
+   "sfx": [],
+   "speaker": "Hal",
+   "dialogue": [
     {
-      "id": "s01",
-      "start": 0,
-      "dur": 6.0,
-      "in": "fadeBlack",
-      "out": "cut",
-      "location": "mainStage",
-      "summary": "Opening atmospheric shot",
-      "ambience": {
-        "kind": "night",
-        "gain": -26
-      },
-      "sfx": []
+     "src": "audio/lines/c01.wav",
+     "at": 1.2,
+     "gain": 0
     }
-  ]
+   ]
+  },
+  {
+   "id": "s04",
+   "start": 16.68,
+   "dur": 4.6,
+   "in": "cut",
+   "out": "cut",
+   "location": "street",
+   "summary": "Insert \u2014 Hal's lantern and key ring at his hip on night rounds",
+   "ambience": {
+    "kind": "city",
+    "gain": -26
+   },
+   "sfx": [
+    {
+     "at": 0.6,
+     "kind": "footstep",
+     "gain": -12
+    },
+    {
+     "at": 1.6,
+     "kind": "footstep",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "start": 21.28,
+   "dur": 5.0,
+   "in": "cut",
+   "out": "cut",
+   "location": "lobby",
+   "summary": "Medium \u2014 Hal pauses in the lobby doorway and looks up the shaft",
+   "ambience": {
+    "kind": "roomtone",
+    "gain": -26
+   },
+   "sfx": [
+    {
+     "at": 2.0,
+     "kind": "footstep",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "start": 26.28,
+   "dur": 5.32,
+   "in": "cut",
+   "out": "cut",
+   "location": "street",
+   "summary": "Low angle \u2014 Hal studies the one dark window above",
+   "ambience": {
+    "kind": "rain",
+    "gain": -25
+   },
+   "sfx": [],
+   "speaker": "Hal",
+   "dialogue": [
+    {
+     "src": "audio/lines/c02.wav",
+     "at": 1.1,
+     "gain": 0
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "start": 31.6,
+   "dur": 4.0,
+   "in": "cut",
+   "out": "cut",
+   "location": "stairwell",
+   "summary": "Insert \u2014 thumb hovering over the 3B button on the intercom",
+   "ambience": {
+    "kind": "roomtone",
+    "gain": -26
+   },
+   "sfx": [
+    {
+     "at": 1.2,
+     "kind": "blip",
+     "gain": -12
+    },
+    {
+     "at": 2.0,
+     "kind": "blip",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "start": 35.6,
+   "dur": 6.0,
+   "in": "cut",
+   "out": "cut",
+   "location": "halHome",
+   "summary": "Wide \u2014 Hal's own lit window across the street: the watcher, watched",
+   "ambience": {
+    "kind": "city",
+    "gain": -26
+   },
+   "sfx": [
+    {
+     "at": 1.5,
+     "kind": "ding",
+     "gain": -20
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "start": 41.6,
+   "dur": 4.8,
+   "in": "cut",
+   "out": "cut",
+   "location": "halHome",
+   "summary": "Close \u2014 tally marks scratched by a calendar: seven nights",
+   "ambience": {
+    "kind": "roomtone",
+    "gain": -26
+   },
+   "sfx": [
+    {
+     "at": 0.8,
+     "kind": "tick",
+     "gain": -12
+    },
+    {
+     "at": 1.6,
+     "kind": "tick",
+     "gain": -12
+    },
+    {
+     "at": 2.4,
+     "kind": "tick",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "start": 46.4,
+   "dur": 5.52,
+   "in": "cut",
+   "out": "cut",
+   "location": "lobby",
+   "summary": "Medium \u2014 Hal folds a note at the bank of mailboxes",
+   "ambience": {
+    "kind": "roomtone",
+    "gain": -26
+   },
+   "sfx": [],
+   "speaker": "Hal",
+   "dialogue": [
+    {
+     "src": "audio/lines/c03.wav",
+     "at": 1.2,
+     "gain": 0
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "start": 51.92,
+   "dur": 3.8,
+   "in": "cut",
+   "out": "cut",
+   "location": "stairwell",
+   "summary": "Insert \u2014 the folded note slides under 3B's door",
+   "ambience": {
+    "kind": "roomtone",
+    "gain": -26
+   },
+   "sfx": [
+    {
+     "at": 0.4,
+     "kind": "swish",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "start": 55.72,
+   "dur": 5.0,
+   "in": "cut",
+   "out": "cut",
+   "location": "stairwell",
+   "summary": "ECU \u2014 finger on the doorbell, stripe light raking his hand",
+   "ambience": {
+    "kind": "roomtone",
+    "gain": -26
+   },
+   "sfx": [
+    {
+     "at": 1.0,
+     "kind": "blip",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "start": 60.72,
+   "dur": 6.93,
+   "in": "cut",
+   "out": "cut",
+   "location": "stairwell",
+   "summary": "Profile \u2014 Hal waits in the venetian dark; nothing answers",
+   "ambience": {
+    "kind": "roomtone",
+    "gain": -26
+   },
+   "sfx": [
+    {
+     "at": 1.5,
+     "kind": "ding",
+     "gain": -18
+    }
+   ],
+   "speaker": "Hal",
+   "dialogue": [
+    {
+     "src": "audio/lines/c04.wav",
+     "at": 1.0,
+     "gain": 0
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "start": 67.65,
+   "dur": 4.8,
+   "in": "cut",
+   "out": "cut",
+   "location": "stairwell",
+   "summary": "Insert \u2014 the umbrella stand by 3B: one empty hook",
+   "ambience": {
+    "kind": "roomtone",
+    "gain": -26
+   },
+   "sfx": []
+  },
+  {
+   "id": "s15",
+   "start": 72.45,
+   "dur": 5.0,
+   "in": "cut",
+   "out": "cut",
+   "location": "street",
+   "summary": "Wide \u2014 rain thickens around the lamp halo; empty stoop",
+   "ambience": {
+    "kind": "rain",
+    "gain": -25
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "kind": "riser",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "start": 77.45,
+   "dur": 6.46,
+   "in": "cut",
+   "out": "cut",
+   "location": "street",
+   "summary": "Through the fog a figure crosses the lamp cone under a RED umbrella",
+   "ambience": {
+    "kind": "rain",
+    "gain": -25
+   },
+   "sfx": [
+    {
+     "at": 3.2,
+     "kind": "footstep",
+     "gain": -12
+    }
+   ],
+   "speaker": "Hal",
+   "dialogue": [
+    {
+     "src": "audio/lines/c05.wav",
+     "at": 1.3,
+     "gain": 0
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "start": 83.91,
+   "dur": 5.4,
+   "in": "cut",
+   "out": "cut",
+   "location": "halHome",
+   "summary": "POV \u2014 the red umbrella passes beneath his window frame",
+   "ambience": {
+    "kind": "city",
+    "gain": -26
+   },
+   "sfx": [
+    {
+     "at": 2.2,
+     "kind": "ding",
+     "gain": -20
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "start": 89.31,
+   "dur": 5.0,
+   "in": "cut",
+   "out": "cut",
+   "location": "halHome",
+   "summary": "Reverse \u2014 Hal's face half-lit by the streetlamp, brow working",
+   "ambience": {
+    "kind": "city",
+    "gain": -26
+   },
+   "sfx": [
+    {
+     "at": 1.0,
+     "kind": "heartbeat",
+     "gain": -12
+    },
+    {
+     "at": 2.4,
+     "kind": "heartbeat",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "start": 94.31,
+   "dur": 4.4,
+   "in": "cut",
+   "out": "cut",
+   "location": "halHome",
+   "summary": "Insert \u2014 wall clock at 2:14; his hand lifts the master keys",
+   "ambience": {
+    "kind": "roomtone",
+    "gain": -26
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "kind": "clock",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "start": 98.71,
+   "dur": 5.7,
+   "in": "cut",
+   "out": "cut",
+   "location": "stairwell",
+   "summary": "3B's door stands ajar \u2014 a seam of darkness; the red umbrella drips by the jamb",
+   "ambience": {
+    "kind": "roomtone",
+    "gain": -26
+   },
+   "sfx": [
+    {
+     "at": 0.8,
+     "kind": "swish",
+     "gain": -12
+    }
+   ],
+   "speaker": "Hal",
+   "dialogue": [
+    {
+     "src": "audio/lines/c06.wav",
+     "at": 1.1,
+     "gain": 0
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "start": 104.41,
+   "dur": 5.8,
+   "in": "cut",
+   "out": "cut",
+   "location": "threeBDoor",
+   "summary": "Over-shoulder \u2014 the door swings open and the dark room reveals itself",
+   "ambience": {
+    "kind": "roomtone",
+    "gain": -26
+   },
+   "sfx": [
+    {
+     "at": 1.2,
+     "kind": "whoosh",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "start": 110.21,
+   "dur": 5.6,
+   "in": "cut",
+   "out": "cut",
+   "location": "threeB",
+   "summary": "POV slow drift across shapes in the dark \u2014 shelf, chair, black window",
+   "ambience": {
+    "kind": "roomtone",
+    "gain": -26
+   },
+   "sfx": []
+  },
+  {
+   "id": "s23",
+   "start": 115.81,
+   "dur": 4.6,
+   "in": "cut",
+   "out": "cut",
+   "location": "threeB",
+   "summary": "Insert \u2014 the shelf: Braille books, a radio, an unlit candle",
+   "ambience": {
+    "kind": "roomtone",
+    "gain": -26
+   },
+   "sfx": []
+  },
+  {
+   "id": "s24",
+   "start": 120.41,
+   "dur": 5.55,
+   "in": "cut",
+   "out": "cut",
+   "location": "threeB",
+   "summary": "Slow pan over the room's quiet objects \u2014 hammock, folded blanket",
+   "ambience": {
+    "kind": "roomtone",
+    "gain": -26
+   },
+   "sfx": [],
+   "speaker": "Hal",
+   "dialogue": [
+    {
+     "src": "audio/lines/c07.wav",
+     "at": 1.2,
+     "gain": 0
+    }
+   ]
+  },
+  {
+   "id": "s25",
+   "start": 125.96,
+   "dur": 4.8,
+   "in": "cut",
+   "out": "cut",
+   "location": "threeB",
+   "summary": "ECU \u2014 the unlit candle, faintest rim; his fear finds nothing",
+   "ambience": {
+    "kind": "roomtone",
+    "gain": -26
+   },
+   "sfx": [
+    {
+     "at": 0.6,
+     "kind": "heartbeat",
+     "gain": -12
+    },
+    {
+     "at": 2.2,
+     "kind": "heartbeat",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s26",
+   "start": 130.76,
+   "dur": 5.8,
+   "in": "cut",
+   "out": "cut",
+   "location": "threeBDoor",
+   "summary": "A silhouette fills the doorway \u2014 Wren, cane raised, not a ghost",
+   "ambience": {
+    "kind": "roomtone",
+    "gain": -26
+   },
+   "sfx": [
+    {
+     "at": 2.6,
+     "kind": "footstep",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s27",
+   "start": 136.56,
+   "dur": 5.03,
+   "in": "cut",
+   "out": "cut",
+   "location": "threeB",
+   "summary": "Wren sets a kettle down: a home, not a scene (held tableau)",
+   "ambience": {
+    "kind": "roomtone",
+    "gain": -26
+   },
+   "sfx": [],
+   "hold": true,
+   "speaker": "Hal",
+   "dialogue": [
+    {
+     "src": "audio/lines/c08.wav",
+     "at": 1.1,
+     "gain": 0
+    }
+   ]
+  },
+  {
+   "id": "s28",
+   "start": 141.59,
+   "dur": 4.8,
+   "in": "cut",
+   "out": "cut",
+   "location": "threeB",
+   "summary": "Two-shot \u2014 Hal lowers the lantern; the fog-glow window between them",
+   "ambience": {
+    "kind": "roomtone",
+    "gain": -26
+   },
+   "sfx": []
+  },
+  {
+   "id": "s29",
+   "start": 146.39,
+   "dur": 7.03,
+   "in": "cut",
+   "out": "cut",
+   "location": "threeB",
+   "summary": "Close profile \u2014 Wren by the dark window, face in partial light, speaking",
+   "ambience": {
+    "kind": "roomtone",
+    "gain": -26
+   },
+   "sfx": [],
+   "speaker": "Wren",
+   "dialogue": [
+    {
+     "src": "audio/lines/c09.wav",
+     "at": 1.2,
+     "gain": 0
+    }
+   ]
+  },
+  {
+   "id": "s30",
+   "start": 153.42,
+   "dur": 4.6,
+   "in": "cut",
+   "out": "cut",
+   "location": "threeB",
+   "summary": "Insert \u2014 her hand reading the rain's vibration on the window frame",
+   "ambience": {
+    "kind": "roomtone",
+    "gain": -26
+   },
+   "sfx": [
+    {
+     "at": 1.8,
+     "kind": "ding",
+     "gain": -20
+    }
+   ]
+  },
+  {
+   "id": "s31",
+   "start": 158.02,
+   "dur": 6.99,
+   "in": "cut",
+   "out": "cut",
+   "location": "threeB",
+   "summary": "Wide \u2014 two silhouettes sit across the dark room keeping watch",
+   "ambience": {
+    "kind": "roomtone",
+    "gain": -26
+   },
+   "sfx": [],
+   "speaker": "Hal",
+   "dialogue": [
+    {
+     "src": "audio/lines/c10.wav",
+     "at": 1.0,
+     "gain": 0
+    }
+   ]
+  },
+  {
+   "id": "s32",
+   "start": 165.01,
+   "dur": 4.6,
+   "in": "cut",
+   "out": "cut",
+   "location": "threeBDoor",
+   "summary": "Insert \u2014 the red umbrella drying by the door: the clue, resolved",
+   "ambience": {
+    "kind": "roomtone",
+    "gain": -26
+   },
+   "sfx": []
+  },
+  {
+   "id": "s33",
+   "start": 169.61,
+   "dur": 4.9,
+   "in": "cut",
+   "out": "cut",
+   "location": "stairwell",
+   "summary": "Medium \u2014 Hal pauses at the hall light switch on his way out",
+   "ambience": {
+    "kind": "roomtone",
+    "gain": -26
+   },
+   "sfx": [
+    {
+     "at": 1.0,
+     "kind": "tick",
+     "gain": -12
+    },
+    {
+     "at": 2.2,
+     "kind": "pop",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s34",
+   "start": 174.51,
+   "dur": 5.49,
+   "in": "cut",
+   "out": "fadeBlack",
+   "location": "street",
+   "summary": "Return to the fa\u00e7ade: 3B still dark, but HIS hall light now glows; held tableau",
+   "ambience": {
+    "kind": "rain",
+    "gain": -25
+   },
+   "sfx": [
+    {
+     "at": 3.8,
+     "kind": "ding",
+     "gain": -22
+    }
+   ],
+   "hold": true,
+   "speaker": "Hal",
+   "dialogue": [
+    {
+     "src": "audio/lines/c11.wav",
+     "at": 1.3,
+     "gain": 0
+    }
+   ]
+  }
+ ]
 }

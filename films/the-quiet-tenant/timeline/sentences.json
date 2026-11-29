@@ -1,0 +1,70 @@
+{
+ "sentences": [
+  {
+   "start": 12.6,
+   "end": 14.43,
+   "speaker": "Hal",
+   "text": "Every window tells a story at night."
+  },
+  {
+   "start": 27.8,
+   "end": 29.35,
+   "speaker": "Hal",
+   "text": "Three-B never turns on a light."
+  },
+  {
+   "start": 47.96,
+   "end": 49.67,
+   "speaker": "Hal",
+   "text": "I watched it more than my own street."
+  },
+  {
+   "start": 62.04,
+   "end": 65.4,
+   "speaker": "Hal",
+   "text": "A note. The bell. Nothing."
+  },
+  {
+   "start": 79.09,
+   "end": 81.66,
+   "speaker": "Hal",
+   "text": "Two a.m. \u2014 a red umbrella, walking."
+  },
+  {
+   "start": 100.17,
+   "end": 102.16,
+   "speaker": "Hal",
+   "text": "The next night, the door stood open."
+  },
+  {
+   "start": 121.99,
+   "end": 123.71,
+   "speaker": "Hal",
+   "text": "I had imagined a hundred endings."
+  },
+  {
+   "start": 138.01,
+   "end": 139.34,
+   "speaker": "Hal",
+   "text": "None of them was this quiet."
+  },
+  {
+   "start": 147.81,
+   "end": 151.17,
+   "speaker": "Wren",
+   "text": "The lights hum. The dark listens back."
+  },
+  {
+   "start": 159.37,
+   "end": 162.76,
+   "speaker": "Hal",
+   "text": "Darkness isn't emptiness. It keeps watch."
+  },
+  {
+   "start": 176.16,
+   "end": 177.75,
+   "speaker": "Hal",
+   "text": "Now I leave my hall light on."
+  }
+ ]
+}

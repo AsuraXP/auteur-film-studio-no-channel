@@ -19,16 +19,23 @@
         "gain": -15.5
       },
       {
-        "at": 72.0,
+        "at": 52.0,
         "mood": "tense",
         "gain": -15.0
       },
       {
-        "at": 135.0,
-        "mood": "uplift",
-        "gain": -14.5
+        "at": 102.0,
+        "mood": "somber",
+        "gain": -15.5
+      },
+      {
+        "at": 152.0,
+        "mood": "wonder",
+        "gain": -15.0
       }
-    ]
+    ],
+    "gain": -15,
+    "duck": -9
   },
   "loudness": -14.0
 }

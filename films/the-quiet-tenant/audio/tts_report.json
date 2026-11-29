@@ -1,0 +1,537 @@
+{
+  "total_voiced_sec": 24.4,
+  "target_duration_sec": 180.0,
+  "estimated_speech_ratio": 0.136,
+  "warnings": [],
+  "errors": [],
+  "lines": [
+    {
+      "file": "/home/runner/work/auteur-film-studio-no-channel/auteur-film-studio-no-channel/films/the-quiet-tenant/audio/lines/c01.wav",
+      "preset": "christopher",
+      "engine": "edge",
+      "voice_id": "en-US-ChristopherNeural",
+      "fallback": null,
+      "duration": 3.024,
+      "speech_start": 0.2,
+      "speech_end": 2.03,
+      "pauses": [],
+      "words": [
+        {
+          "word": "Every",
+          "start": 0.1,
+          "end": 0.425
+        },
+        {
+          "word": "window",
+          "start": 0.438,
+          "end": 0.812
+        },
+        {
+          "word": "tells",
+          "start": 0.825,
+          "end": 1.112
+        },
+        {
+          "word": "a",
+          "start": 1.125,
+          "end": 1.188
+        },
+        {
+          "word": "story",
+          "start": 1.2,
+          "end": 1.637
+        },
+        {
+          "word": "at",
+          "start": 1.65,
+          "end": 1.737
+        },
+        {
+          "word": "night",
+          "start": 1.75,
+          "end": 2.15
+        }
+      ],
+      "id": "c01",
+      "rel_file": "audio/lines/c01.wav",
+      "word_count": 7
+    },
+    {
+      "file": "/home/runner/work/auteur-film-studio-no-channel/auteur-film-studio-no-channel/films/the-quiet-tenant/audio/lines/c02.wav",
+      "preset": "christopher",
+      "engine": "edge",
+      "voice_id": "en-US-ChristopherNeural",
+      "fallback": null,
+      "duration": 2.832,
+      "speech_start": 0.27,
+      "speech_end": 1.82,
+      "pauses": [],
+      "words": [
+        {
+          "word": "Three-B",
+          "start": 0.1,
+          "end": 0.65
+        },
+        {
+          "word": "never",
+          "start": 0.662,
+          "end": 0.975
+        },
+        {
+          "word": "turns",
+          "start": 0.988,
+          "end": 1.325
+        },
+        {
+          "word": "on",
+          "start": 1.337,
+          "end": 1.462
+        },
+        {
+          "word": "a",
+          "start": 1.475,
+          "end": 1.525
+        },
+        {
+          "word": "light",
+          "start": 1.538,
+          "end": 1.963
+        }
+      ],
+      "id": "c02",
+      "rel_file": "audio/lines/c02.wav",
+      "word_count": 6
+    },
+    {
+      "file": "/home/runner/work/auteur-film-studio-no-channel/auteur-film-studio-no-channel/films/the-quiet-tenant/audio/lines/c03.wav",
+      "preset": "christopher",
+      "engine": "edge",
+      "voice_id": "en-US-ChristopherNeural",
+      "fallback": null,
+      "duration": 2.928,
+      "speech_start": 0.21,
+      "speech_end": 1.92,
+      "pauses": [],
+      "words": [
+        {
+          "word": "I",
+          "start": 0.1,
+          "end": 0.25
+        },
+        {
+          "word": "watched",
+          "start": 0.263,
+          "end": 0.663
+        },
+        {
+          "word": "it",
+          "start": 0.675,
+          "end": 0.763
+        },
+        {
+          "word": "more",
+          "start": 0.775,
+          "end": 1.025
+        },
+        {
+          "word": "than",
+          "start": 1.038,
+          "end": 1.15
+        },
+        {
+          "word": "my",
+          "start": 1.163,
+          "end": 1.338
+        },
+        {
+          "word": "own",
+          "start": 1.35,
+          "end": 1.575
+        },
+        {
+          "word": "street",
+          "start": 1.587,
+          "end": 2.05
+        }
+      ],
+      "id": "c03",
+      "rel_file": "audio/lines/c03.wav",
+      "word_count": 8
+    },
+    {
+      "file": "/home/runner/work/auteur-film-studio-no-channel/auteur-film-studio-no-channel/films/the-quiet-tenant/audio/lines/c04.wav",
+      "preset": "christopher",
+      "engine": "edge",
+      "voice_id": "en-US-ChristopherNeural",
+      "fallback": null,
+      "duration": 4.44,
+      "speech_start": 0.17,
+      "speech_end": 3.53,
+      "pauses": [
+        [
+          0.65,
+          1.65
+        ],
+        [
+          2.07,
+          3.09
+        ]
+      ],
+      "words": [
+        {
+          "word": "A",
+          "start": 0.1,
+          "end": 0.188
+        },
+        {
+          "word": "note",
+          "start": 0.2,
+          "end": 0.675
+        },
+        {
+          "word": "The",
+          "start": 1.538,
+          "end": 1.688
+        },
+        {
+          "word": "bell",
+          "start": 1.7,
+          "end": 2.138
+        },
+        {
+          "word": "Nothing",
+          "start": 3.0,
+          "end": 3.587
+        }
+      ],
+      "id": "c04",
+      "rel_file": "audio/lines/c04.wav",
+      "word_count": 5
+    },
+    {
+      "file": "/home/runner/work/auteur-film-studio-no-channel/auteur-film-studio-no-channel/films/the-quiet-tenant/audio/lines/c05.wav",
+      "preset": "christopher",
+      "engine": "edge",
+      "voice_id": "en-US-ChristopherNeural",
+      "fallback": null,
+      "duration": 3.672,
+      "speech_start": 0.19,
+      "speech_end": 2.76,
+      "pauses": [
+        [
+          0.97,
+          1.23
+        ],
+        [
+          2.07,
+          2.35
+        ]
+      ],
+      "words": [
+        {
+          "word": "Two",
+          "start": 0.1,
+          "end": 0.387
+        },
+        {
+          "word": "a.m.",
+          "start": 0.4,
+          "end": 0.9
+        },
+        {
+          "word": "a",
+          "start": 1.212,
+          "end": 1.252
+        },
+        {
+          "word": "red",
+          "start": 1.25,
+          "end": 1.525
+        },
+        {
+          "word": "umbrella",
+          "start": 1.538,
+          "end": 2.013
+        },
+        {
+          "word": "walking",
+          "start": 2.275,
+          "end": 2.8
+        }
+      ],
+      "id": "c05",
+      "rel_file": "audio/lines/c05.wav",
+      "word_count": 7
+    },
+    {
+      "file": "/home/runner/work/auteur-film-studio-no-channel/auteur-film-studio-no-channel/films/the-quiet-tenant/audio/lines/c06.wav",
+      "preset": "christopher",
+      "engine": "edge",
+      "voice_id": "en-US-ChristopherNeural",
+      "fallback": null,
+      "duration": 3.144,
+      "speech_start": 0.21,
+      "speech_end": 2.2,
+      "pauses": [
+        [
+          0.86,
+          1.16
+        ]
+      ],
+      "words": [
+        {
+          "word": "The",
+          "start": 0.1,
+          "end": 0.225
+        },
+        {
+          "word": "next",
+          "start": 0.237,
+          "end": 0.55
+        },
+        {
+          "word": "night",
+          "start": 0.562,
+          "end": 0.863
+        },
+        {
+          "word": "the",
+          "start": 1.075,
+          "end": 1.2
+        },
+        {
+          "word": "door",
+          "start": 1.212,
+          "end": 1.5
+        },
+        {
+          "word": "stood",
+          "start": 1.512,
+          "end": 1.825
+        },
+        {
+          "word": "open",
+          "start": 1.837,
+          "end": 2.262
+        }
+      ],
+      "id": "c06",
+      "rel_file": "audio/lines/c06.wav",
+      "word_count": 7
+    },
+    {
+      "file": "/home/runner/work/auteur-film-studio-no-channel/auteur-film-studio-no-channel/films/the-quiet-tenant/audio/lines/c07.wav",
+      "preset": "christopher",
+      "engine": "edge",
+      "voice_id": "en-US-ChristopherNeural",
+      "fallback": null,
+      "duration": 2.832,
+      "speech_start": 0.23,
+      "speech_end": 1.95,
+      "pauses": [],
+      "words": [
+        {
+          "word": "I",
+          "start": 0.1,
+          "end": 0.275
+        },
+        {
+          "word": "had",
+          "start": 0.287,
+          "end": 0.462
+        },
+        {
+          "word": "imagined",
+          "start": 0.475,
+          "end": 0.962
+        },
+        {
+          "word": "a",
+          "start": 0.975,
+          "end": 1.015
+        },
+        {
+          "word": "hundred",
+          "start": 1.012,
+          "end": 1.35
+        },
+        {
+          "word": "endings",
+          "start": 1.363,
+          "end": 1.962
+        }
+      ],
+      "id": "c07",
+      "rel_file": "audio/lines/c07.wav",
+      "word_count": 6
+    },
+    {
+      "file": "/home/runner/work/auteur-film-studio-no-channel/auteur-film-studio-no-channel/films/the-quiet-tenant/audio/lines/c08.wav",
+      "preset": "christopher",
+      "engine": "edge",
+      "voice_id": "en-US-ChristopherNeural",
+      "fallback": null,
+      "duration": 2.52,
+      "speech_start": 0.2,
+      "speech_end": 1.53,
+      "pauses": [],
+      "words": [
+        {
+          "word": "None",
+          "start": 0.1,
+          "end": 0.387
+        },
+        {
+          "word": "of",
+          "start": 0.4,
+          "end": 0.5
+        },
+        {
+          "word": "them",
+          "start": 0.512,
+          "end": 0.712
+        },
+        {
+          "word": "was",
+          "start": 0.725,
+          "end": 0.887
+        },
+        {
+          "word": "this",
+          "start": 0.9,
+          "end": 1.087
+        },
+        {
+          "word": "quiet",
+          "start": 1.1,
+          "end": 1.638
+        }
+      ],
+      "id": "c08",
+      "rel_file": "audio/lines/c08.wav",
+      "word_count": 6
+    },
+    {
+      "file": "/home/runner/work/auteur-film-studio-no-channel/auteur-film-studio-no-channel/films/the-quiet-tenant/audio/lines/c09.wav",
+      "preset": "af_nicole",
+      "engine": "kokoro",
+      "voice_id": "af_nicole",
+      "fallback": null,
+      "duration": 3.563,
+      "speech_start": 0.07,
+      "speech_end": 3.43,
+      "pauses": [
+        [
+          0.96,
+          2.02
+        ]
+      ],
+      "words": [],
+      "id": "c09",
+      "rel_file": "audio/lines/c09.wav",
+      "word_count": 7
+    },
+    {
+      "file": "/home/runner/work/auteur-film-studio-no-channel/auteur-film-studio-no-channel/films/the-quiet-tenant/audio/lines/c10.wav",
+      "preset": "christopher",
+      "engine": "edge",
+      "voice_id": "en-US-ChristopherNeural",
+      "fallback": null,
+      "duration": 4.488,
+      "speech_start": 0.2,
+      "speech_end": 3.59,
+      "pauses": [
+        [
+          1.58,
+          2.6
+        ]
+      ],
+      "words": [
+        {
+          "word": "Darkness",
+          "start": 0.1,
+          "end": 0.625
+        },
+        {
+          "word": "isn't",
+          "start": 0.637,
+          "end": 0.938
+        },
+        {
+          "word": "emptiness",
+          "start": 0.95,
+          "end": 1.637
+        },
+        {
+          "word": "It",
+          "start": 2.5,
+          "end": 2.688
+        },
+        {
+          "word": "keeps",
+          "start": 2.7,
+          "end": 3.038
+        },
+        {
+          "word": "watch",
+          "start": 3.05,
+          "end": 3.612
+        }
+      ],
+      "id": "c10",
+      "rel_file": "audio/lines/c10.wav",
+      "word_count": 6
+    },
+    {
+      "file": "/home/runner/work/auteur-film-studio-no-channel/auteur-film-studio-no-channel/films/the-quiet-tenant/audio/lines/c11.wav",
+      "preset": "christopher",
+      "engine": "edge",
+      "voice_id": "en-US-ChristopherNeural",
+      "fallback": null,
+      "duration": 2.664,
+      "speech_start": 0.2,
+      "speech_end": 1.79,
+      "pauses": [],
+      "words": [
+        {
+          "word": "Now",
+          "start": 0.1,
+          "end": 0.425
+        },
+        {
+          "word": "I",
+          "start": 0.438,
+          "end": 0.525
+        },
+        {
+          "word": "leave",
+          "start": 0.537,
+          "end": 0.762
+        },
+        {
+          "word": "my",
+          "start": 0.775,
+          "end": 0.925
+        },
+        {
+          "word": "hall",
+          "start": 0.938,
+          "end": 1.212
+        },
+        {
+          "word": "light",
+          "start": 1.225,
+          "end": 1.438
+        },
+        {
+          "word": "on",
+          "start": 1.45,
+          "end": 1.8
+        }
+      ],
+      "id": "c11",
+      "rel_file": "audio/lines/c11.wav",
+      "word_count": 7
+    }
+  ]
+}

@@ -1,0 +1,324 @@
+{
+ "words": [
+  {
+   "word": "Every",
+   "start": 12.5,
+   "end": 12.82
+  },
+  {
+   "word": "window",
+   "start": 12.84,
+   "end": 13.21
+  },
+  {
+   "word": "tells",
+   "start": 13.22,
+   "end": 13.51
+  },
+  {
+   "word": "a",
+   "start": 13.52,
+   "end": 13.59
+  },
+  {
+   "word": "story",
+   "start": 13.6,
+   "end": 14.04
+  },
+  {
+   "word": "at",
+   "start": 14.05,
+   "end": 14.14
+  },
+  {
+   "word": "night",
+   "start": 14.15,
+   "end": 14.55
+  },
+  {
+   "word": "Three-B",
+   "start": 27.63,
+   "end": 28.18
+  },
+  {
+   "word": "never",
+   "start": 28.19,
+   "end": 28.51
+  },
+  {
+   "word": "turns",
+   "start": 28.52,
+   "end": 28.86
+  },
+  {
+   "word": "on",
+   "start": 28.87,
+   "end": 28.99
+  },
+  {
+   "word": "a",
+   "start": 29.01,
+   "end": 29.05
+  },
+  {
+   "word": "light",
+   "start": 29.07,
+   "end": 29.49
+  },
+  {
+   "word": "I",
+   "start": 47.85,
+   "end": 48.0
+  },
+  {
+   "word": "watched",
+   "start": 48.01,
+   "end": 48.41
+  },
+  {
+   "word": "it",
+   "start": 48.42,
+   "end": 48.51
+  },
+  {
+   "word": "more",
+   "start": 48.52,
+   "end": 48.77
+  },
+  {
+   "word": "than",
+   "start": 48.79,
+   "end": 48.9
+  },
+  {
+   "word": "my",
+   "start": 48.91,
+   "end": 49.09
+  },
+  {
+   "word": "own",
+   "start": 49.1,
+   "end": 49.33
+  },
+  {
+   "word": "street",
+   "start": 49.34,
+   "end": 49.8
+  },
+  {
+   "word": "A",
+   "start": 61.97,
+   "end": 62.06
+  },
+  {
+   "word": "note",
+   "start": 62.07,
+   "end": 62.54
+  },
+  {
+   "word": "The",
+   "start": 63.41,
+   "end": 63.56
+  },
+  {
+   "word": "bell",
+   "start": 63.57,
+   "end": 64.01
+  },
+  {
+   "word": "Nothing",
+   "start": 64.87,
+   "end": 65.46
+  },
+  {
+   "word": "Two",
+   "start": 79.0,
+   "end": 79.29
+  },
+  {
+   "word": "a.m.",
+   "start": 79.3,
+   "end": 79.8
+  },
+  {
+   "word": "a",
+   "start": 80.11,
+   "end": 80.15
+  },
+  {
+   "word": "red",
+   "start": 80.15,
+   "end": 80.42
+  },
+  {
+   "word": "umbrella",
+   "start": 80.44,
+   "end": 80.91
+  },
+  {
+   "word": "walking",
+   "start": 81.17,
+   "end": 81.7
+  },
+  {
+   "word": "The",
+   "start": 100.06,
+   "end": 100.18
+  },
+  {
+   "word": "next",
+   "start": 100.2,
+   "end": 100.51
+  },
+  {
+   "word": "night",
+   "start": 100.52,
+   "end": 100.82
+  },
+  {
+   "word": "the",
+   "start": 101.03,
+   "end": 101.16
+  },
+  {
+   "word": "door",
+   "start": 101.17,
+   "end": 101.46
+  },
+  {
+   "word": "stood",
+   "start": 101.47,
+   "end": 101.78
+  },
+  {
+   "word": "open",
+   "start": 101.8,
+   "end": 102.22
+  },
+  {
+   "word": "I",
+   "start": 121.86,
+   "end": 122.04
+  },
+  {
+   "word": "had",
+   "start": 122.05,
+   "end": 122.22
+  },
+  {
+   "word": "imagined",
+   "start": 122.23,
+   "end": 122.72
+  },
+  {
+   "word": "a",
+   "start": 122.73,
+   "end": 122.78
+  },
+  {
+   "word": "hundred",
+   "start": 122.77,
+   "end": 123.11
+  },
+  {
+   "word": "endings",
+   "start": 123.12,
+   "end": 123.72
+  },
+  {
+   "word": "None",
+   "start": 137.91,
+   "end": 138.2
+  },
+  {
+   "word": "of",
+   "start": 138.21,
+   "end": 138.31
+  },
+  {
+   "word": "them",
+   "start": 138.32,
+   "end": 138.52
+  },
+  {
+   "word": "was",
+   "start": 138.53,
+   "end": 138.7
+  },
+  {
+   "word": "this",
+   "start": 138.71,
+   "end": 138.9
+  },
+  {
+   "word": "quiet",
+   "start": 138.91,
+   "end": 139.45
+  },
+  {
+   "word": "Darkness",
+   "start": 159.27,
+   "end": 159.79
+  },
+  {
+   "word": "isn't",
+   "start": 159.81,
+   "end": 160.11
+  },
+  {
+   "word": "emptiness",
+   "start": 160.12,
+   "end": 160.81
+  },
+  {
+   "word": "It",
+   "start": 161.67,
+   "end": 161.86
+  },
+  {
+   "word": "keeps",
+   "start": 161.87,
+   "end": 162.21
+  },
+  {
+   "word": "watch",
+   "start": 162.22,
+   "end": 162.78
+  },
+  {
+   "word": "Now",
+   "start": 176.06,
+   "end": 176.39
+  },
+  {
+   "word": "I",
+   "start": 176.4,
+   "end": 176.49
+  },
+  {
+   "word": "leave",
+   "start": 176.5,
+   "end": 176.72
+  },
+  {
+   "word": "my",
+   "start": 176.74,
+   "end": 176.89
+  },
+  {
+   "word": "hall",
+   "start": 176.9,
+   "end": 177.17
+  },
+  {
+   "word": "light",
+   "start": 177.19,
+   "end": 177.4
+  },
+  {
+   "word": "on",
+   "start": 177.41,
+   "end": 177.76
+  }
+ ]
+}
