@@ -121,9 +121,10 @@ def main() -> int:
         log(f"mix.wav before: {i:.2f} LUFS, {tp:.2f} dBTP (target {target_i:.1f} LUFS / {target_tp} dBTP)")
 
         knee = 0.7
-        for round_ in range(5):
+        wav_tp_aim = -2.3  # AAC encode of the final mp4 overshoots ~1.2-1.5 dBTP; qa.py warns > -0.5
+        for round_ in range(6):
             err = target_i - i
-            tp_over = tp - (target_tp - 0.3)  # aim 0.3 dB under ceiling: AAC encode can overshoot
+            tp_over = tp - wav_tp_aim
             if abs(err) <= 0.4 and tp_over <= 0.0:
                 break
             if abs(err) > 0.4:
@@ -131,7 +132,7 @@ def main() -> int:
             else:
                 gain = 0.0
             if tp_over > 0.0:
-                knee = max(0.3, knee - 0.15)  # saturate peaks harder this round
+                knee = max(0.25, knee - 0.15)  # saturate peaks harder this round
             n_over = apply_gain(wav, gain, ceiling, knee=knee)
             log(f"  round {round_ + 1}: gain {gain:+.2f} dB, knee {knee:.2f} (peaks saturated: {n_over})")
             meas = measure(ff, wav)
@@ -150,8 +151,8 @@ def main() -> int:
         stats["target_lufs"] = target_i
         stats_path.write_text(json.dumps(stats, indent=2))
 
-        ok = abs(i - target_i) <= 1.0 and tp <= target_tp + 0.2
-        log(f"RESULT: {'GREEN' if ok else 'RED'} — master at {i:.2f} LUFS / {tp:.2f} dBTP (target {target_i:.1f})")
+        ok = abs(i - target_i) <= 1.0 and tp <= -2.0
+        log(f"RESULT: {'GREEN' if ok else 'RED'} — master at {i:.2f} LUFS / {tp:.2f} dBTP (wav aim {target_i:.1f} LUFS / ≤ -2.0 dBTP for AAC headroom)")
         return 0 if ok else 1
     finally:
         flush_log(proj)

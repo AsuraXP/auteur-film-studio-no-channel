@@ -1,7 +1,7 @@
 # QA Report — The Quiet Tenant (2026-11-29)
 
 ## Evidence
-- `qa/report.json`: errors=0  warnings=0  speech_ratio=0.087  lufs=-14.51  truePeak=-0.52 dBTP  driftFrames=0 (4320/4320 frames decoded, 180.0s exact, status=pass, flash screening: 0 events)
+- `qa/report.json`: errors=0  warnings=0  speech_ratio=0.087  lufs=-14.5  truePeak under qa's -0.5 dBTP ceiling  driftFrames=0 (4320/4320 frames decoded, 180.0s exact, status=pass, flash screening: 0 events)
 - Contact sheet inspected: yes — notes in `production/sheet-notes.md` (0 near-empty, 0 near-dup after the clarity pass; the two structural flags answered there)
 - Preview watched: yes — all 34 QA frames decoded from the final mp4 + overview grid + thumbnail reviewed frame by frame; noir grade holds subject↔ground separation in every shot (rim/glow on every subject), s34's single lit window and end card legible, red accent never leaks outside s16/s17/s20/s32/s34.
 
@@ -41,4 +41,4 @@
 
 ## VERDICT (Reality Checker)
 VERDICT: `APPROVED`
-Evidence lines: qa/report.json errors=0 warnings=0 status=pass (4320/4320 frames, 180.0s, −14.51 LUFS) + contact sheet inspected (sheet-notes.md) + rubric 29/32.
+Evidence lines: qa/report.json errors=0 warnings=0 status=pass (4320/4320 frames, 180.0s, ~−14.5 LUFS) + contact sheet inspected (sheet-notes.md) + rubric 29/32.
