@@ -83,6 +83,10 @@ jobs:
         if: steps.stage.outputs.name == 'final' || steps.stage.outputs.name == 'signoff'
         run: python3 kit/audio/mix.py --project "$PROJECT"
 
+      - name: Master verify + trim (kit's loudnorm fallback can undershoot on sparse mixes)
+        if: steps.stage.outputs.name == 'final' || steps.stage.outputs.name == 'signoff'
+        run: python3 tools/master_fix.py "$PROJECT"
+
       - name: Validate gate 4
         if: steps.stage.outputs.name == 'final' || steps.stage.outputs.name == 'signoff'
         run: python3 tools/validate_project.py "$PROJECT" --gate 4
