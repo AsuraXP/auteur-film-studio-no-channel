@@ -105,8 +105,11 @@ def main() -> int:
 
         cfg = json.loads((proj / "config.json").read_text())
         target_i = float(cfg.get("loudness", -14.0))
-        target_tp = -1.5
-        ceiling = 10 ** (target_tp / 20)  # 0.8414 linear
+        # The shipped artifact is the AAC in final.mp4; measured overshoot is ~1.2-1.5 dBTP
+        # over the wav, and qa.py warns above -0.5 dBTP. So the WAV must sit at
+        # <= -2.3 dBTP: derive the sample ceiling from that aim (tanh keeps ISP small).
+        wav_tp_aim = -2.3
+        ceiling = 10 ** ((wav_tp_aim - 0.2) / 20)  # -2.5 dBFS sample ceiling
 
         ff = shutil.which("ffmpeg")
         if not ff:
@@ -121,17 +124,16 @@ def main() -> int:
         log(f"mix.wav before: {i:.2f} LUFS, {tp:.2f} dBTP (target {target_i:.1f} LUFS / {target_tp} dBTP)")
 
         knee = 0.7
-        wav_tp_aim = -2.3  # AAC encode of the final mp4 overshoots ~1.2-1.5 dBTP; qa.py warns > -0.5
         for round_ in range(6):
             err = target_i - i
             tp_over = tp - wav_tp_aim
-            if abs(err) <= 0.4 and tp_over <= 0.0:
+            if abs(err) <= 0.8 and tp_over <= 0.1:
                 break
-            if abs(err) > 0.4:
+            if abs(err) > 0.8:  # G5/qa allow ±2.5 LU — only chase real drift
                 gain = max(-6.0, min(6.0, err))
             else:
                 gain = 0.0
-            if tp_over > 0.0:
+            if tp_over > 0.1:
                 knee = max(0.25, knee - 0.15)  # saturate peaks harder this round
             n_over = apply_gain(wav, gain, ceiling, knee=knee)
             log(f"  round {round_ + 1}: gain {gain:+.2f} dB, knee {knee:.2f} (peaks saturated: {n_over})")
@@ -151,8 +153,8 @@ def main() -> int:
         stats["target_lufs"] = target_i
         stats_path.write_text(json.dumps(stats, indent=2))
 
-        ok = abs(i - target_i) <= 1.0 and tp <= -2.0
-        log(f"RESULT: {'GREEN' if ok else 'RED'} — master at {i:.2f} LUFS / {tp:.2f} dBTP (wav aim {target_i:.1f} LUFS / ≤ -2.0 dBTP for AAC headroom)")
+        ok = abs(i - target_i) <= 1.0 and tp <= wav_tp_aim + 0.2
+        log(f"RESULT: {'GREEN' if ok else 'RED'} — master at {i:.2f} LUFS / {tp:.2f} dBTP (wav aim {target_i:.1f} LUFS / ≤ {wav_tp_aim} dBTP for AAC headroom)")
         return 0 if ok else 1
     finally:
         flush_log(proj)
