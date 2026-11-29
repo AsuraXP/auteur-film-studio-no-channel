@@ -81,6 +81,50 @@ def two_pass_loudnorm(ff: str, raw_wav: Path, out_wav: Path, target_i: float = -
     return None
 
 
+def measure_i_tp(ff: str, wav: Path):
+    """Measure integrated loudness (LUFS) and true peak (dBTP) of a wav via loudnorm's analysis pass."""
+    p = subprocess.run(
+        [ff, "-hide_banner", "-nostats", "-i", str(wav),
+         "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+        capture_output=True, text=True,
+    )
+    m = re.search(r"\{\s*\"input_i\"[\s\S]*?\}", p.stderr or "")
+    if not m:
+        return None
+    try:
+        raw = json.loads(m.group(0))
+        return float(raw["input_i"]), float(raw["input_tp"])
+    except Exception:
+        return None
+
+
+def master_trim(ff: str, wav: Path, target_i: float, target_tp: float = -1.5, tol: float = 0.4):
+    """Verify the mastered file actually sits at target_i; apply corrective gain into a brickwall
+    limiter when loudnorm's dynamic fallback misses (sparse mixes with loud SFX transients do).
+    Returns (final_i, final_tp) or (None, None)."""
+    final_i = final_tp = None
+    for _ in range(3):
+        meas = measure_i_tp(ff, wav)
+        if not meas:
+            return final_i, final_tp
+        final_i, final_tp = meas
+        err = target_i - final_i
+        if abs(err) <= tol:
+            break
+        gain = max(-6.0, min(6.0, err))
+        tmp = wav.with_suffix(".trim.wav")
+        subprocess.check_call(
+            [ff, "-y", "-v", "error", "-i", str(wav),
+             "-af", f"volume={gain}dB,alimiter=level=disabled:limit={10 ** (target_tp / 20):.4f}:attack=0.5:release=50",
+             "-ar", str(SR), str(tmp)],
+        )
+        tmp.replace(wav)
+    meas = measure_i_tp(ff, wav)
+    if meas:
+        final_i, final_tp = meas
+    return final_i, final_tp
+
+
 def main():
     ap = argparse.ArgumentParser(description="Mix voice/dialogue, score, ambience, and SFX with two-pass loudnorm.")
     ap.add_argument("--project", required=True)
@@ -165,9 +209,12 @@ def main():
 
     target_lufs = float(cfg.get("loudness", -14.0))
     has_signal = float(np.max(np.abs(master))) > 1e-5
+    final_i = final_tp = None
     if has_signal:
         two_pass_loudnorm(ff, tmp, out, target_i=target_lufs, target_tp=-1.5, target_lra=11.0)
         tmp.unlink(missing_ok=True)
+        # loudnorm's dynamic fallback can undershoot on sparse mixes — verify and trim
+        final_i, final_tp = master_trim(ff, out, target_lufs, target_tp=-1.5)
     else:
         tmp.rename(out)
 
@@ -178,6 +225,9 @@ def main():
         "has_speech": has_any_speech,
         "speech_sec": speech_sec,
         "speech_ratio": speech_ratio,
+        "integrated_lufs": round(final_i, 2) if final_i is not None else None,
+        "true_peak_dbtp": round(final_tp, 2) if final_tp is not None else None,
+        "target_lufs": target_lufs,
     })
     print(f"Mixed {dur:.1f}s -> {out}  (target {target_lufs:.1f} LUFS, peak {pk:.1f} dBFS, speech={speech_ratio*100:.0f}% [{speech_sec:.1f}s], {len(shots)} shots)")
 
